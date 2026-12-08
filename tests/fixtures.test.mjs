@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { verifyTicketJson, DESK_FACTS, fixtureIds } from "../desk-data.js";
+import { verifyTicketJson, verifyTicketObject, DESK_FACTS, fixtureIds } from "../desk-data.js";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureText = (id) => readFileSync(join(site, "fixtures", `${id}.json`), "utf8");
@@ -51,6 +51,21 @@ test("invalid JSON result carries the same offline DEMO note as PASS/FAIL result
   });
   assert.equal(fail.ok, false);
   assert.ok(fail.reasons.includes(OFFLINE_DEMO_NOTE), fail.reasons.join("; "));
+});
+
+test("valid JSON that is not an object carries the same offline DEMO note (P0-1)", () => {
+  for (const text of ["[]", "null", "42", '"str"', "true", '[{"_demo":true}]']) {
+    const result = verifyTicketJson(text, {});
+    assert.equal(result.ok, false, text);
+    assert.equal(result.reasons[0], "Ticket is not a JSON object.", text);
+    assert.ok(result.reasons.includes(OFFLINE_DEMO_NOTE), `${text}: ${result.reasons.join("; ")}`);
+    assert.equal(result.reasons.filter((r) => r === OFFLINE_DEMO_NOTE).length, 1, text);
+  }
+  for (const value of [undefined, null, [], "x", 7]) {
+    const result = verifyTicketObject(value, {});
+    assert.equal(result.ok, false);
+    assert.ok(result.reasons.includes(OFFLINE_DEMO_NOTE), String(value));
+  }
 });
 
 test("fixtureIds() matches DESK_FACTS.fixtures", () => {

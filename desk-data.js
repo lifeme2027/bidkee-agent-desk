@@ -63,9 +63,9 @@ export function normalizePhone(value) {
 }
 
 /**
- * Honest-scope note appended to every local check result (PASS, FAIL, and parse errors).
+ * Honest-scope note appended to every local check result (PASS, FAIL, parse errors, non-object JSON, and empty-ticket refusals).
  */
-const OFFLINE_DEMO_NOTE =
+export const OFFLINE_DEMO_NOTE =
   "Note: this offline DEMO check does not verify signatures, extension commits, or revocation.";
 
 /**
@@ -85,7 +85,7 @@ export function verifyTicketObject(ticket, options = {}) {
   if (!ticket || typeof ticket !== "object" || Array.isArray(ticket)) {
     return {
       ok: false,
-      reasons: ["Ticket is not a JSON object."],
+      reasons: ["Ticket is not a JSON object.", OFFLINE_DEMO_NOTE],
       fields: {},
     };
   }

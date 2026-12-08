@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { registerActions } from "../site-actions.js";
 import { App } from "../script.js";
-import { verifyTicketJson } from "../desk-data.js";
+import { verifyTicketJson, OFFLINE_DEMO_NOTE } from "../desk-data.js";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(join(site, "agent-manifest.json"), "utf8"));
@@ -104,6 +104,25 @@ test("verify_ticket_local tool: nothing loaded -> refused (ok false)", async () 
   const result = await byName.verify_ticket_local.execute({});
   assert.equal(result.ok, false);
   assert.match(result.reasons[0], /Paste ticket JSON or load a DEMO fixture/);
+});
+
+test("verify_ticket_local page: empty / whitespace-only ticket refusal carries the offline DEMO note (P0-1)", () => {
+  for (const ticketJson of ["", "   \n\t"]) {
+    resetPage();
+    const result = App.page.verifyTicketLocal({ ticketJson });
+    assert.equal(result.ok, false);
+    assert.equal(result.reasons[0], "Paste ticket JSON or load a DEMO fixture first.");
+    assert.ok(result.reasons.includes(OFFLINE_DEMO_NOTE), result.reasons.join("; "));
+    assert.ok(App.page.lastResult.reasons.includes(OFFLINE_DEMO_NOTE));
+  }
+});
+
+test("verify_ticket_local tool: nothing loaded -> refusal carries the offline DEMO note (P0-1)", async () => {
+  resetPage();
+  const result = await byName.verify_ticket_local.execute({});
+  assert.equal(result.ok, false);
+  assert.match(result.reasons[0], /Paste ticket JSON or load a DEMO fixture/);
+  assert.ok(result.reasons.includes(OFFLINE_DEMO_NOTE), result.reasons.join("; "));
 });
 
 test("get_desk_state reports last verification truthfully", async () => {

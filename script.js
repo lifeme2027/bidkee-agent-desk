@@ -1,5 +1,5 @@
 // Page object for Bidkee Agent Desk. Buttons and site-actions.js share App.page.
-import { DESK_FACTS, fixtureIds, verifyTicketJson } from "./desk-data.js";
+import { DESK_FACTS, OFFLINE_DEMO_NOTE, fixtureIds, verifyTicketJson } from "./desk-data.js";
 
 /**
  * Manual verify UI and in-tab verification state.
@@ -193,7 +193,7 @@ class DeskPage {
     if (!String(ticketText || "").trim()) {
       const refused = {
         ok: false,
-        reasons: ["Paste ticket JSON or load a DEMO fixture first."],
+        reasons: ["Paste ticket JSON or load a DEMO fixture first.", OFFLINE_DEMO_NOTE],
         fields: {},
       };
       this.lastResult = refused;
