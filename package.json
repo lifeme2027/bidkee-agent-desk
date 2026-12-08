@@ -1,0 +1,16 @@
+{
+  "name": "bidkee-agent-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bidkee Agent Desk — unofficial Open Agentic Web static demo. No runtime dependencies; tests use the Node.js built-in test runner.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "scan:forbidden": "node scripts/scan-forbidden.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
