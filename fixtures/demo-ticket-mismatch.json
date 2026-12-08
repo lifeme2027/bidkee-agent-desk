@@ -1,0 +1,25 @@
+{
+  "_demo": true,
+  "_label": "DEMO fixture — incomplete / mismatch case. NOT a real credential.",
+  "protocolVersion": "1.1",
+  "checkCode": "short-bad",
+  "holder": "kaspa:qqbroken",
+  "device": "",
+  "credit": "demo-credit-unit",
+  "authTo": "",
+  "validFrom": "not-a-date",
+  "email": {
+    "mode": "hint",
+    "hint": "other.person@example.com",
+    "required": true
+  },
+  "phone": {
+    "mode": "hint",
+    "hint": "+15550109999",
+    "required": true
+  },
+  "requirements": {
+    "email": true,
+    "phone": true
+  }
+}

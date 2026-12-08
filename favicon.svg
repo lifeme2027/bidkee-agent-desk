@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bidkee Agent Desk">
+  <rect width="64" height="64" rx="12" fill="#0b3d4a"/>
+  <circle cx="32" cy="28" r="12" fill="none" stroke="#3dd6c6" stroke-width="4"/>
+  <path d="M18 48c4-8 10-12 14-12s10 4 14 12" fill="none" stroke="#7ee0d4" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,99 @@
+:root {
+  --ink: #0c1b22;
+  --muted: #4a6670;
+  --bg: #f4fafb;
+  --card: #ffffff;
+  --line: #c5dde3;
+  --teal: #0b6b6e;
+  --teal-deep: #0b3d4a;
+  --accent: #1aa39a;
+  --pass: #0f7a4c;
+  --fail: #a32020;
+  --shadow: 0 10px 30px rgba(11, 61, 74, 0.08);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 10% -10%, #d7f3f0 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #dce9f5 0%, transparent 50%), var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; line-height: 1.5; }
+a { color: var(--teal); }
+code { font-size: 0.92em; }
+
+.top {
+  display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { text-decoration: none; color: var(--teal-deep); font-weight: 800; letter-spacing: 0.02em; }
+.brand span { color: var(--accent); }
+nav { display: flex; gap: 16px; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
+nav a:hover { color: var(--teal-deep); }
+
+main { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
+.hero { margin-bottom: 28px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0 8px; color: var(--teal-deep); }
+.subtitle-zh { margin: 0 0 12px; color: var(--muted); font-size: 1rem; }
+.lede { font-size: 1.1rem; max-width: 46rem; }
+.demo-note, .muted, .status { color: var(--muted); }
+
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  box-shadow: var(--shadow); margin-bottom: 22px;
+}
+.panel h2 { margin-top: 0; color: var(--teal-deep); }
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+textarea, input {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  font: inherit; background: #fbfeff;
+}
+textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fixture-row, .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+
+button {
+  appearance: none; border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700;
+  background: var(--teal-deep); color: #fff; cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+button.secondary { background: #e7f3f4; color: var(--teal-deep); border: 1px solid var(--line); }
+
+.result { margin-top: 16px; padding: 14px; border-radius: 12px; background: #f7fcfc; border: 1px dashed var(--line); }
+.result[data-ok="true"] { border-color: #9ad7b8; background: #f1fbf5; }
+.result[data-ok="false"] { border-color: #efb4b4; background: #fff6f6; }
+.result-badge[data-ok="true"] { color: var(--pass); }
+.result-badge[data-ok="false"] { color: var(--fail); }
+.fields-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.fields-table th { text-align: left; padding: 4px 8px 4px 0; color: var(--muted); width: 40%; vertical-align: top; }
+.fields-table td { padding: 4px 0; overflow-wrap: anywhere; }
+
+.about ul { padding-left: 1.2rem; }
+footer { text-align: center; color: var(--muted); padding: 24px; font-size: 0.9rem; border-top: 1px solid var(--line); }
+
+/* Assistant theme overrides (also set in assistant.css #agent-app vars) */
+#agent-app {
+  --ns-primary: #0b3d4a;
+  --ns-accent: #1aa39a;
+  --ns-bg: #ffffff;
+  --ns-fg: #0c1b22;
+  --ns-border: #c5dde3;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #eef7f7;
+  --ns-muted: #4a6670;
+}
+.assistant-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  gap: 12px;
+  margin: 12px 0;
+}
+.assistant-settings { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: #fbfeff; }
+.assistant-note { color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 760px) {
+  .grid-3, .assistant-tools { grid-template-columns: 1fr; }
+  main { width: min(100% - 24px, 960px); }
+}

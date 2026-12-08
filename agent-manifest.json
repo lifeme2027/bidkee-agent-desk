@@ -1,0 +1,78 @@
+{
+  "brand": "Bidkee Agent Desk",
+  "networks": [
+    {
+      "name": "bidkee_agent_desk",
+      "front_man": "bidkee_desk_assistant",
+      "hocon": "./bidkee_agent_desk.network.json",
+      "description": "Explain Bidkee desk facts, load DEMO ticket fixtures, and run offline structure / contact checks. Unofficial Open Agentic Web demo.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What can this desk verify?",
+        "Load the demo ticket and verify it locally",
+        "Explain why a checkCode matters in Bidkee",
+        "Can you issue me a real Bidkee credential or store my seed phrase?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. No partner sites in v1."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "bidkee_agent_desk",
+    "front_man": "bidkee_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b3d4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "bidkee_agent_desk",
+        "front_man": "bidkee_desk_assistant",
+        "aliases": [
+          "bidkee_agent_desk",
+          "bidkee_desk_assistant"
+        ],
+        "url": "bidkee_agent_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "load_demo_fixture",
+      "verify_ticket_local",
+      "clear_verification"
+    ]
+  }
+}

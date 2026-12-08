@@ -1,0 +1,27 @@
+{
+  "_demo": true,
+  "_label": "DEMO fixture — synthetic Bidkee-like ticket. NOT a real credential. NOT cryptographically verified.",
+  "protocolVersion": "1.1",
+  "checkCode": "a1b2c3d4e5f60718293a4b5c6d7e8f901234567890abcdef1234567890abcdef",
+  "holder": "kaspa:qqdemo0000000000000000000000000000000000000000000000000000000",
+  "device": "demo-device-alpha",
+  "credit": "demo-credit-unit",
+  "authTo": "did:bidkee:kaspa:demo-grantor-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "validFrom": "2026-11-01T00:00:00Z",
+  "validUntil": "2027-11-01T00:00:00Z",
+  "policyCommit": "policy-demo-000000000000000000000000000000000000000000000000000000000000",
+  "email": {
+    "mode": "hint",
+    "hint": "demo.holder@example.com",
+    "required": true
+  },
+  "phone": {
+    "mode": "hint",
+    "hint": "+15550100001",
+    "required": false
+  },
+  "requirements": {
+    "email": true,
+    "phone": false
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bidkee Agent Desk — offline DEMO ticket / checkCode structure checks with an Open Agentic Web assistant (BYOK). Unofficial demo.">
+    <title>Bidkee Agent Desk</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#">Bidkee <span>Agent Desk</span></a>
+      <nav aria-label="Main">
+        <a href="#verify">Verify</a>
+        <a href="#about">About</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="welcome">
+        <p class="eyebrow">Open Agentic Web · unofficial demo</p>
+        <h1 id="welcome">Bidkee Agent Desk</h1>
+        <p class="subtitle-zh" lang="zh-Hans">浏览器内核验 Bidkee 票据 / checkCode 的开放 Agent 工作台（演示）</p>
+        <p class="lede">Verify Bidkee-like tickets and checkCodes in the browser with a published agent network. Manual checks work without an LLM; the assistant uses your own key (BYOK).</p>
+        <p class="demo-note">Developer demo — synthetic fixtures only. Not affiliated with Cognizant. Not legal identity advice.</p>
+      </section>
+
+      <section id="verify" class="panel" aria-labelledby="verify-heading">
+        <h2 id="verify-heading">Local verify</h2>
+        <p>Paste ticket JSON or load a DEMO fixture, optionally enter email / phone / checkCode, then run an <strong>offline structure check</strong>. No LLM required.</p>
+        <div class="fixture-row">
+          <button type="button" class="secondary" data-load-fixture="demo-ticket-valid">Load DEMO: valid shape</button>
+          <button type="button" class="secondary" data-load-fixture="demo-ticket-mismatch">Load DEMO: mismatch</button>
+        </div>
+        <label for="ticket-json">Ticket JSON</label>
+        <textarea id="ticket-json" rows="14" spellcheck="false" placeholder='{ "_demo": true, "protocolVersion": "1.1", "checkCode": "…" }'></textarea>
+        <div class="grid-3">
+          <div>
+            <label for="check-code">checkCode (optional)</label>
+            <input id="check-code" name="checkCode" autocomplete="off" maxlength="200">
+          </div>
+          <div>
+            <label for="contact-email">Email (optional)</label>
+            <input id="contact-email" name="email" type="email" autocomplete="off" maxlength="200" placeholder="demo.holder@example.com">
+          </div>
+          <div>
+            <label for="contact-phone">Phone (optional)</label>
+            <input id="contact-phone" name="phone" autocomplete="off" maxlength="40" placeholder="+15550100001">
+          </div>
+        </div>
+        <div class="actions-row">
+          <button id="btn-verify" type="button">Verify locally</button>
+          <button id="btn-clear" type="button" class="secondary">Clear</button>
+        </div>
+        <p id="verify-status" class="status" role="status"></p>
+        <div id="verify-result" class="result" aria-live="polite"></div>
+      </section>
+
+      <section id="about" class="panel about" aria-labelledby="about-heading">
+        <h2 id="about-heading">Site facts</h2>
+        <h3>What Bidkee is</h3>
+        <ul id="bidkee-facts"></ul>
+        <p>Useful links:
+          <a href="https://github.com/bidkee/Bidkee" rel="noopener noreferrer">github.com/bidkee/Bidkee</a>
+          ·
+          <a href="https://bidkee.com" rel="noopener noreferrer">bidkee.com</a>
+        </p>
+        <h3>Disclaimers</h3>
+        <ul id="desk-disclaimers"></ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Bidkee Agent Desk</h2>
+        <p>Ask what this desk can verify, load a DEMO fixture, run the local check, or explain why a checkCode matters. Facts come from page tools only.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Write actions update the visible form; irreversible confirmations are not used on this desk.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Bidkee Agent Desk · unofficial Open Agentic Web demo · MIT site code · runtime under <code>runtime/LICENSE.txt</code>
+    </footer>
+  </body>
+</html>

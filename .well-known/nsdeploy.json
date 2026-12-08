@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bidkee_agent_desk",
+      "front_man": "bidkee_desk_assistant",
+      "aliases": [
+        "bidkee_agent_desk",
+        "bidkee_desk_assistant"
+      ],
+      "url": "bidkee_agent_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
