@@ -32,6 +32,27 @@ test("invalid JSON returns ok false with a parse error reason", () => {
   assert.match(result.reasons[0], /parse error/i);
 });
 
+const OFFLINE_DEMO_NOTE =
+  "Note: this offline DEMO check does not verify signatures, extension commits, or revocation.";
+
+test("invalid JSON result carries the same offline DEMO note as PASS/FAIL results (P0-1)", () => {
+  const invalid = verifyTicketJson("{not json", {});
+  assert.equal(invalid.ok, false);
+  assert.match(invalid.reasons[0], /parse error/i);
+  assert.ok(invalid.reasons.includes(OFFLINE_DEMO_NOTE), invalid.reasons.join("; "));
+
+  const pass = verifyTicketJson(fixtureText("demo-ticket-valid"), { email: "demo.holder@example.com" });
+  assert.equal(pass.ok, true, pass.reasons.join("; "));
+  assert.ok(pass.reasons.includes(OFFLINE_DEMO_NOTE), pass.reasons.join("; "));
+
+  const fail = verifyTicketJson(fixtureText("demo-ticket-mismatch"), {
+    email: "demo.holder@example.com",
+    phone: "+15550100001",
+  });
+  assert.equal(fail.ok, false);
+  assert.ok(fail.reasons.includes(OFFLINE_DEMO_NOTE), fail.reasons.join("; "));
+});
+
 test("fixtureIds() matches DESK_FACTS.fixtures", () => {
   assert.deepEqual(fixtureIds(), DESK_FACTS.fixtures.map((f) => f.id));
 });

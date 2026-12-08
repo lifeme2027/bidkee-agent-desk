@@ -63,6 +63,12 @@ export function normalizePhone(value) {
 }
 
 /**
+ * Honest-scope note appended to every local check result (PASS, FAIL, and parse errors).
+ */
+const OFFLINE_DEMO_NOTE =
+  "Note: this offline DEMO check does not verify signatures, extension commits, or revocation.";
+
+/**
  * Run offline structure / contact checks on a ticket object.
  *
  * This is intentionally a DEMO checker: it does not implement BidkeeCanonical
@@ -165,9 +171,7 @@ export function verifyTicketObject(ticket, options = {}) {
     reasons.push("PHONE_REQUIRED: ticket marks phone as required; present a phone for local match.");
   }
 
-  reasons.push(
-    "Note: this offline DEMO check does not verify signatures, extension commits, or revocation."
-  );
+  reasons.push(OFFLINE_DEMO_NOTE);
 
   // Soft note is always present; treat structural failures as the only blockers.
   const blocking = reasons.filter((r) => !r.startsWith("Note:"));
@@ -188,7 +192,7 @@ export function verifyTicketJson(ticketText, options = {}) {
   } catch (error) {
     return {
       ok: false,
-      reasons: [`Ticket JSON parse error: ${error.message}`],
+      reasons: [`Ticket JSON parse error: ${error.message}`, OFFLINE_DEMO_NOTE],
       fields: {},
     };
   }
