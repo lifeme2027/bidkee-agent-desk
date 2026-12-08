@@ -1,0 +1,32 @@
+# DRAFT — hosting header rules for Bidkee Agent Desk (M2 / P0-4). NOT DEPLOYED.
+# Same syntax is read by Cloudflare Pages, Cloudflare Workers static assets and Netlify
+# when this file sits at the root of the published directory.
+# Mirrors scripts/serve.mjs: CORS * on the public agent artifacts, worker CSP on
+# runtime/sandbox-worker.js. Do not deploy without jun's explicit approval.
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/bidkee_agent_desk.network.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
