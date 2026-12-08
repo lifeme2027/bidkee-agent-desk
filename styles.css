@@ -6,9 +6,10 @@
   --line: #c5dde3;
   --teal: #0b6b6e;
   --teal-deep: #0b3d4a;
-  --accent: #1aa39a;
+  --accent: #0d6b64; /* M3: was #1aa39a (2.7–3.1:1); now ≥ 5:1 on page backgrounds */
   --pass: #0f7a4c;
   --fail: #a32020;
+  --control-border: #5f8f9b;
   --shadow: 0 10px 30px rgba(11, 61, 74, 0.08);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--ink);
@@ -76,7 +77,7 @@ footer { text-align: center; color: var(--muted); padding: 24px; font-size: 0.9r
 /* Assistant theme overrides (also set in assistant.css #agent-app vars) */
 #agent-app {
   --ns-primary: #0b3d4a;
-  --ns-accent: #1aa39a;
+  --ns-accent: #0d6b64; /* M3: white text on accent ≥ 4.5:1 */
   --ns-bg: #ffffff;
   --ns-fg: #0c1b22;
   --ns-border: #c5dde3;
@@ -97,3 +98,55 @@ footer { text-align: center; color: var(--muted); padding: 24px; font-size: 0.9r
   .grid-3, .assistant-tools { grid-template-columns: 1fr; }
   main { width: min(100% - 24px, 960px); }
 }
+
+/* ---- M3 (P1-1 / P1-2) accessibility and design polish ---- */
+
+/* Skip link: visible only when focused by keyboard. */
+.skip-link {
+  position: absolute; left: 12px; top: -100px; z-index: 20;
+  padding: 10px 16px; border-radius: 10px; background: var(--teal-deep); color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Sticky header must not cover anchor targets or keyboard focus (scroll-padding). */
+html { scroll-padding-top: 88px; }
+#verify, #about, #assistant, #verify-result { scroll-margin-top: 88px; }
+
+/* Two-tone keyboard focus indicator: dark outer ring (visible on light surfaces) plus a
+   white inner ring (visible on the dark primary buttons). */
+:focus-visible {
+  outline: 3px solid var(--teal-deep);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+/* Form control boundaries: at least 3:1 against the field and page background (WCAG 1.4.11). */
+textarea, input { border-color: var(--control-border); }
+
+/* Result: PASS / FAIL is shown by text and an icon, not by colour alone. */
+.result-heading { margin: 0 0 8px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.result-badge { font-size: 1.25rem; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.result-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6em; height: 1.6em; border-radius: 50%; border: 2px solid currentColor; font-size: 0.9em;
+}
+.result { border-style: solid; }
+.result[data-ok="true"] { border-left: 6px solid var(--pass); }
+.result[data-ok="false"] { border-left: 6px solid var(--fail); }
+
+.byok-note { border-left: 4px solid var(--line); padding-left: 10px; }
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 120px; }
+  #verify, #about, #assistant, #verify-result { scroll-margin-top: 120px; }
+  .top { padding: 12px 16px; }
+  .panel { padding: 16px; border-radius: 14px; }
+  .fixture-row .secondary { flex: 1 1 100%; text-align: left; }
+  h1 { font-size: 2rem; }
+}
+
+/* Assistant form controls (runtime markup, styled from outside; runtime/ untouched). */
+#agent-app .ns-inputbar input,
+#agent-app .ns-settings-body input,
+#agent-app .ns-settings-body select { border-color: var(--control-border); }

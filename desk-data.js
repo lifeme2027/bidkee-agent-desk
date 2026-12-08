@@ -19,7 +19,8 @@ export const DESK_FACTS = {
     "Not affiliated with Cognizant, Cognizant AI Lab, or Mozilla Otari.",
     "Demo / unaudited — not legal identity advice and not a production verifier.",
     "Fixtures are synthetic DEMO tickets, not real credentials.",
-    "This desk does not claim live cryptographic verification by Bidkee.com unless a public call is actually made and reported honestly.",
+    "Not a Bidkee official product.",
+    "This desk does not perform Bidkee.com cryptographic verification, signature checks, or revocation checks. It only runs an offline DEMO structure / contact check.",
   ],
   cannotDo: [
     "Cryptographic signature verification of real Bidkee tickets in this browser demo",

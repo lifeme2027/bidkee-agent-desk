@@ -12,6 +12,7 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#verify">Skip to local verify</a>
     <header class="top">
       <a class="brand" href="#">Bidkee <span>Agent Desk</span></a>
       <nav aria-label="Main">
@@ -29,7 +30,7 @@
         <p class="demo-note">Developer demo — synthetic fixtures only. Not affiliated with Cognizant. Not legal identity advice.</p>
       </section>
 
-      <section id="verify" class="panel" aria-labelledby="verify-heading">
+      <section id="verify" class="panel" aria-labelledby="verify-heading" tabindex="-1">
         <h2 id="verify-heading">Local verify</h2>
         <p>Paste ticket JSON or load a DEMO fixture, optionally enter email / phone / checkCode, then run an <strong>offline structure check</strong>. No LLM required.</p>
         <div class="fixture-row">
@@ -60,11 +61,14 @@
           <button id="btn-clear" type="button" class="secondary">Clear</button>
         </div>
         <p id="verify-status" class="status" role="status"></p>
-        <div id="verify-result" class="result" aria-live="polite"></div>
+        <!-- Not a live region itself: #verify-status (role=status) announces each change once. -->
+        <div id="verify-result" class="result" role="region" aria-labelledby="verify-result-heading" tabindex="-1">
+          <h3 id="verify-result-heading" class="result-heading">Result</h3>
+        </div>
       </section>
 
       <section id="about" class="panel about" aria-labelledby="about-heading">
-        <h2 id="about-heading">Site facts</h2>
+        <h2 id="about-heading">About this desk</h2>
         <h3>What Bidkee is</h3>
         <ul id="bidkee-facts"></ul>
         <p>Useful links:
@@ -81,6 +85,7 @@
         <p>Ask what this desk can verify, load a DEMO fixture, run the local check, or explain why a checkCode matters. Facts come from page tools only.</p>
         <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Write actions update the visible form; irreversible confirmations are not used on this desk.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <p class="assistant-note byok-note">No API key? The assistant stays idle, and the <a href="#verify">Local verify</a> panel above still works without one. If you save a key, remove it afterwards: open <strong>⚙ AI model settings</strong> → <strong>Advanced settings (optional)</strong> → <strong>Delete setup</strong>.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-tools">

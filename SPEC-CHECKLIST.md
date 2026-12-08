@@ -28,5 +28,7 @@ Source profile: Cognizant AI Lab *Minimum Viable Specification for a Worldwide A
 | Live Bidkee.com cryptographic verify | **Not implemented** — offline DEMO structure/contact check only |
 | Partner agent sites | **Skipped in v1** — closed peer policy |
 | Public MCP facade | `available: false` (static bundle) |
-| Production hosting / HTTPS / Devpost submit | **Out of scope** for this local deliverable |
+| Production hosting / HTTPS / Devpost submit | Header configs in the repo: root `_headers` (Cloudflare Pages / Netlify), `hosting/_headers`, `hosting/vercel.json`; read-only checker `scripts/check-hosted.mjs` (`npm run check:hosted`). No public URL is recorded in this checklist. Public push, hosting and Devpost submit need jun's approval |
+| Automated tests | `npm test` (Node built-in test runner via `scripts/run-tests.mjs`), `npm run scan:forbidden` |
+| Accessibility (WCAG 2.1 AA targets) | Skip link, labelled sections/fields, one `role="status"` live region for the verify panel, two-tone focus ring, darker accent colour, PASS/FAIL text + icon |
 | Full BidkeeCanonical commit verification in JS | **Not ported** — see NOTES |

@@ -200,6 +200,9 @@ class DeskPage {
       this.bump();
       this.syncToForm();
       this.renderResult();
+      if (this.statusEl) {
+        this.statusEl.textContent = "Verification not run: paste ticket JSON or load a DEMO fixture first.";
+      }
       return refused;
     }
 
@@ -212,6 +215,12 @@ class DeskPage {
     this.bump();
     this.syncToForm();
     this.renderResult();
+    if (this.statusEl) {
+      // One polite live region for the whole panel: the status line announces the outcome
+      // in text, so screen-reader users hear PASS/FAIL without relying on colour.
+      const n = result.reasons.length;
+      this.statusEl.textContent = `Verification finished: ${result.ok ? "PASS" : "FAIL"} (local DEMO), ${n} reason${n === 1 ? "" : "s"}. See the result below.`;
+    }
     return {
       ok: result.ok,
       reasons: [...result.reasons],
@@ -246,8 +255,9 @@ class DeskPage {
 
   renderResult() {
     if (!this.resultEl) return;
+    const heading = "<h3 id=\"verify-result-heading\" class=\"result-heading\">Result</h3>";
     if (!this.lastResult) {
-      this.resultEl.innerHTML = "<p class=\"muted\">No verification run yet. Load a DEMO fixture or paste ticket JSON, then Verify locally.</p>";
+      this.resultEl.innerHTML = heading + "<p class=\"muted\">No verification run yet. Load a DEMO fixture or paste ticket JSON, then Verify locally.</p>";
       this.resultEl.dataset.ok = "";
       return;
     }
@@ -259,8 +269,8 @@ class DeskPage {
       .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(String(v))}</td></tr>`)
       .join("");
     this.resultEl.dataset.ok = this.lastResult.ok ? "true" : "false";
-    this.resultEl.innerHTML = `
-      <p class="result-badge" data-ok="${this.lastResult.ok}"><strong>${badge}</strong></p>
+    this.resultEl.innerHTML = heading + `
+      <p class="result-badge" data-ok="${this.lastResult.ok}"><span class="result-icon" aria-hidden="true">${this.lastResult.ok ? "✓" : "✕"}</span> <strong>${badge}</strong></p>
       <p class="muted">Offline structure / contact check only — not a Bidkee.com cryptographic verdict.</p>
       <h3>Reasons</h3>
       <ul>${reasons}</ul>
