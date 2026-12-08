@@ -1,18 +1,30 @@
 {
-  "$comment": "DRAFT - Vercel header rules for Bidkee Agent Desk (M2 / P0-4). NOT DEPLOYED. Mirrors scripts/serve.mjs. Do not deploy without jun's explicit approval.",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
       "source": "/(agent-manifest\\.json|bidkee_agent_desk\\.network\\.json|links\\.json|agent-mcp\\.json)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD, OPTIONS"
+        }
       ]
     },
     {
       "source": "/.well-known/(nsdeploy\\.json|nsdeploy-agent\\.json)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD, OPTIONS"
+        }
       ]
     },
     {
