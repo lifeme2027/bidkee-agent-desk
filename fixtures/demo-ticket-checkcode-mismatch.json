@@ -1,0 +1,27 @@
+{
+  "_demo": true,
+  "_label": "DEMO fixture — checkCode shape mismatch (checkCode is not a hex digest). Synthetic data. NOT a real credential. Offline DEMO structure check only — not a live Bidkee.com verdict.",
+  "protocolVersion": "1.1",
+  "checkCode": "demo-checkcode-not-hex",
+  "holder": "kaspa:qqdemo0000000000000000000000000000000000000000000000000000000",
+  "device": "demo-device-alpha",
+  "credit": "demo-credit-unit",
+  "authTo": "did:bidkee:kaspa:demo-grantor-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "validFrom": "2026-11-01T00:00:00Z",
+  "validUntil": "2027-11-01T00:00:00Z",
+  "policyCommit": "policy-demo-000000000000000000000000000000000000000000000000000000000000",
+  "email": {
+    "mode": "hint",
+    "hint": "demo.holder@example.com",
+    "required": true
+  },
+  "phone": {
+    "mode": "hint",
+    "hint": "+15550100001",
+    "required": false
+  },
+  "requirements": {
+    "email": true,
+    "phone": false
+  }
+}

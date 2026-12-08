@@ -196,3 +196,60 @@ test("load_demo_fixture loads a catalog fixture when fetch serves the file (fetc
   const verified = await byName.verify_ticket_local.execute({});
   assert.equal(verified.ok, true, verified.reasons.join("; "));
 });
+
+// ---- P0-2: every catalog fixture loads through the load_demo_fixture tool and verifies honestly ----
+
+const P0_2_EXPECTED = {
+  "demo-ticket-valid": { ok: true, blocking: [] },
+  "demo-ticket-mismatch": { ok: false, minBlocking: 2 },
+  "demo-ticket-missing-field": { ok: false, blocking: ['Required field "device" is missing or empty.'] },
+  "demo-ticket-unparseable-date": { ok: false, blocking: ["validFrom is not a parseable date."] },
+  "demo-ticket-checkcode-mismatch": {
+    ok: false,
+    blocking: ["checkCode should look like a hex digest (32–128 hex chars) in this demo."],
+  },
+};
+
+test("P0-2 every catalog fixture has an expected outcome listed in this test", async () => {
+  const { fixtureIds } = await import("../desk-data.js");
+  assert.deepEqual([...fixtureIds()].sort(), Object.keys(P0_2_EXPECTED).sort());
+});
+
+for (const id of Object.keys(P0_2_EXPECTED)) {
+  test(`P0-2 load_demo_fixture tool loads ${id}; verify_ticket_local then reports the same ok/reasons as the direct check`, async (t) => {
+    resetPage();
+    const originalFetch = globalThis.fetch;
+    t.after(() => {
+      globalThis.fetch = originalFetch;
+    });
+    globalThis.fetch = async (url) => {
+      const fetchedId = String(url).split("/").pop().replace(/\.json$/, "");
+      try {
+        return new Response(fixtureText(fetchedId), { status: 200 });
+      } catch {
+        return new Response("not found", { status: 404 });
+      }
+    };
+    const loaded = await byName.load_demo_fixture.execute({ fixtureId: id });
+    assert.equal(loaded.ok, true, loaded.reason);
+    assert.equal(loaded.fixtureId, id);
+
+    const viaTool = await byName.verify_ticket_local.execute({});
+    const page = App.page;
+    const direct = verifyTicketJson(page.ticketText, {
+      email: page.email,
+      phone: page.phone,
+      checkCode: page.checkCode,
+    });
+    assert.equal(viaTool.ok, direct.ok);
+    assert.deepEqual(viaTool.reasons, direct.reasons);
+
+    const expected = P0_2_EXPECTED[id];
+    assert.equal(viaTool.ok, expected.ok, viaTool.reasons.join("; "));
+    const blockingReasons = viaTool.reasons.filter((r) => !r.startsWith("Note:"));
+    if (expected.blocking) assert.deepEqual(blockingReasons, expected.blocking);
+    if (expected.minBlocking) assert.ok(blockingReasons.length >= expected.minBlocking);
+    assert.ok(viaTool.reasons.includes(OFFLINE_DEMO_NOTE), viaTool.reasons.join("; "));
+    assert.equal(viaTool.mode, "offline-demo-structure-check");
+  });
+}

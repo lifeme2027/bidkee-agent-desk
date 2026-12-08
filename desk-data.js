@@ -39,6 +39,21 @@ export const DESK_FACTS = {
       file: "fixtures/demo-ticket-mismatch.json",
       summary: "Broken DEMO ticket (short checkCode, missing fields, contact mismatch).",
     },
+    {
+      id: "demo-ticket-missing-field",
+      file: "fixtures/demo-ticket-missing-field.json",
+      summary: "DEMO ticket missing one required field (device); otherwise well-formed, so the offline DEMO check fails with a single missing-field reason.",
+    },
+    {
+      id: "demo-ticket-unparseable-date",
+      file: "fixtures/demo-ticket-unparseable-date.json",
+      summary: "DEMO ticket whose validFrom is not a parseable date; otherwise well-formed, so the offline DEMO check fails with a single date reason.",
+    },
+    {
+      id: "demo-ticket-checkcode-mismatch",
+      file: "fixtures/demo-ticket-checkcode-mismatch.json",
+      summary: "DEMO ticket whose checkCode is not a hex digest; otherwise well-formed, so the offline DEMO check fails with a single checkCode-shape reason.",
+    },
   ],
 };
 
